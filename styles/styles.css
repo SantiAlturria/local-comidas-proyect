@@ -1,0 +1,321 @@
+/* * { box-sizing: border-box; }
+
+body { 
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, sans-serif; 
+  margin: 0; 
+  color: #222; 
+}
+
+.site-header { 
+  padding: 1.25rem; 
+  background: #0f172a; 
+  color: #fff; 
+}
+.site-header h1 { margin: 0 0 0.25rem; }
+.site-header p { margin: 0; opacity: .85; }
+
+.layout { 
+  display: grid; 
+  gap: 1rem; 
+  padding: 1rem; 
+  grid-template-columns: 1fr; 
+}
+@media (min-width: 960px) { 
+  .layout { grid-template-columns: 2fr 2fr 1.5fr; } 
+}
+
+.panel { 
+  background: #fff; 
+  border: 1px solid #e5e7eb; 
+  border-radius: 12px; 
+  padding: 1rem; 
+}
+.panel h2 { margin-top: 0; }
+.muted { color: #6b7280; font-size: .95rem; }
+
+.grid { 
+  display: grid; 
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); 
+  gap: .75rem; 
+}
+.card { 
+  border: 1px solid #e5e7eb; 
+  border-radius: 12px; 
+  padding: .75rem; 
+  display: flex; 
+  flex-direction: column; 
+  gap: .5rem; 
+}
+.card h3 { margin: 0; font-size: 1.05rem; }
+.card p { margin: 0; color: #6b7280; font-size: .95rem; }
+.card .price { font-weight: 600; }
+.card .row { display: flex; align-items: center; gap: .5rem; }
+.card input[type="number"] { width: 80px; padding: .4rem; }
+.card .btn { margin-left: auto; }
+
+.cart-head, .cart-row { 
+  display: grid; 
+  grid-template-columns: 2fr 1fr 1fr 1fr auto; 
+  gap: .5rem; 
+  align-items: center; 
+}
+.cart-head { 
+  font-weight: 600; 
+  padding: .5rem 0; 
+  border-bottom: 1px solid #e5e7eb; 
+}
+.cart-row { 
+  padding: .5rem 0; 
+  border-bottom: 1px dashed #f1f5f9; 
+}
+.cart-row input[type="number"] { width: 80px; padding: .35rem; }
+.cart-row .remove { 
+  background: transparent; 
+  border: none; 
+  cursor: pointer; 
+  font-size: 1rem; 
+}
+.cart-total { 
+  display: flex; 
+  justify-content: space-between; 
+  padding-top: .75rem; 
+  font-size: 1.1rem; 
+}
+
+.detalle { 
+  background: #f8fafc; 
+  padding: .75rem; 
+  border-radius: 8px; 
+  min-height: 84px; 
+  overflow: auto; 
+}
+
+.actions { 
+  display: flex; 
+  gap: .5rem; 
+  margin-top: .75rem; 
+}
+.btn { 
+  border: 1px solid #0f172a; 
+  padding: .55rem .8rem; 
+  border-radius: 10px; 
+  cursor: pointer; 
+  background: #fff; 
+}
+.btn.primary { 
+  background: #0f172a; 
+  color: #fff; 
+  border-color: #0f172a; 
+}
+.btn:disabled { 
+  opacity: .6; 
+  cursor: not-allowed; 
+}
+
+.config { display: block; margin-top: .75rem; }
+.config input, .config textarea { 
+  width: 100%; 
+  padding: .5rem; 
+  border-radius: 8px; 
+  border: 1px solid #e5e7eb; 
+} */
+/* Reset básico */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: #fff8f0;
+  color: #222;
+  line-height: 1.5;
+}
+
+.site-header {
+  background: #d00000; /* rojo McDonalds */
+  color: #fff;
+  text-align: center;
+  padding: 1.5rem;
+}
+
+.site-header h1 {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.site-header p {
+  font-size: 1rem;
+  font-weight: 300;
+}
+
+.layout {
+  display: grid;
+  gap: 2rem;
+  padding: 2rem;
+}
+
+.panel h2 {
+  margin-bottom: 1rem;
+  color: #d00000;
+}
+
+/* Grilla productos */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+}
+
+.producto {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  padding: 1rem;
+  transition: transform 0.2s;
+}
+
+.producto:hover {
+  transform: scale(1.05);
+}
+
+.producto h3 {
+  color: #d00000;
+  margin-bottom: 0.5rem;
+}
+
+.producto p {
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
+}
+
+.precio {
+  font-weight: bold;
+  color: #f5b700; /* amarillo dorado */
+  font-size: 1.1rem;
+}
+
+/* Carrito */
+#carrito {
+  background: #fff;
+  border-radius: 12px;
+  padding: 1rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.cart-head, .cart-total {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr 0.5fr;
+  gap: 0.5rem;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+
+#items-carrito {
+  display: grid;
+  gap: 0.5rem;
+}
+
+/* Resumen */
+#resumen {
+  background: #fff;
+  border-radius: 12px;
+  padding: 1rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.detalle {
+  background: #f9f9f9;
+  border: 1px solid #ddd;
+  padding: 0.5rem;
+  min-height: 100px;
+  border-radius: 8px;
+  margin: 1rem 0;
+}
+
+/* Botones */
+.btn {
+  background: #f5b700;
+  border: none;
+  color: #222;
+  font-weight: bold;
+  padding: 0.7rem 1.2rem;
+  margin: 0.3rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.btn:hover {
+  background: #ffd000;
+}
+
+.btn.primary {
+  background: #d00000;
+  color: #fff;
+}
+
+.btn.primary:hover {
+  background: #a30000;
+}
+
+.config {
+  display: block;
+  margin-top: 1rem;
+}
+
+.config input, .config textarea {
+  width: 100%;
+  padding: 0.5rem;
+  margin-top: 0.3rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+/* Modal estilo McDonalds */
+.modal {
+  display: none; /* oculto por defecto */
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.6);
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: #fff;
+  border-radius: 12px;
+  padding: 1.5rem;
+  width: 90%;
+  max-width: 400px;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.modal-content h3 {
+  color: #d00000;
+  margin-bottom: 0.5rem;
+}
+
+.modal-content label {
+  display: block;
+  margin: 1rem 0;
+  text-align: left;
+}
+
+.modal-content input,
+.modal-content textarea {
+  width: 100%;
+  padding: 0.5rem;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 1rem;
+}

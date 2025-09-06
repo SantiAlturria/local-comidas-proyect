@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./styles/styles.css" />
+    
+</head>
+
+
+<body>
+
+    <header class="site-header">
+        <h1>Mi Tienda</h1>
+        <p>Elegí tus productos y realizá tu pedido por nuestro WhatsApp</p>
+    </header>
+
+    <main class="layout">
+
+        <section class="panel" id="catalogo">
+            <h2>Productos</h2>
+            <div id="lista-productos" class="grid">
+
+                <!-- Hamburguesas -->
+                <article class="producto">
+                    <h3>Clásica</h3>
+                    <p>Carne 150g, cheddar, lechuga, tomate y cebolla.</p>
+                    <span class="precio">$14500</span>
+                </article>
+
+                <article class="producto">
+                    <h3>BBQ</h3>
+                    <p>Carne 150g, panceta crocante, cheddar y salsa barbacoa.</p>
+                    <span class="precio">$15200</span>
+                </article>
+
+                <article class="producto">
+                    <h3>Smash Doble Cheddar</h3>
+                    <p>Doble carne smash, mucho cheddar y cebolla.</p>
+                    <span class="precio">$16000</span>
+                </article>
+
+                <article class="producto">
+                    <h3>Veggie</h3>
+                    <p>Medallón de garbanzo, rúcula, tomate y alioli.</p>
+                    <span class="precio">$14800</span>
+                </article>
+
+                <!-- Acompañamientos -->
+                <article class="producto">
+                    <h3>Papas clásicas</h3>
+                    <p>Porción de papas fritas crocantes.</p>
+                    <span class="precio">$2500</span>
+                </article>
+
+                <article class="producto">
+                    <h3>Papas cheddar & bacon</h3>
+                    <p>Papas fritas con salsa cheddar y panceta.</p>
+                    <span class="precio">$3500</span>
+                </article>
+
+                <article class="producto">
+                    <h3>Aros de cebolla</h3>
+                    <p>Aros rebozados y fritos, súper crocantes.</p>
+                    <span class="precio">$3000</span>
+                </article>
+
+                <!-- Bebidas -->
+                <article class="producto">
+                    <h3>Gaseosa</h3>
+                    <p>Botella 500ml (Coca, Sprite o Fanta).</p>
+                    <span class="precio">$1500</span>
+                </article>
+
+                <article class="producto">
+                    <h3>Limonada casera</h3>
+                    <p>Con menta y jengibre, bien refrescante.</p>
+                    <span class="precio">$2000</span>
+                </article>
+
+                <article class="producto">
+                    <h3>Cerveza artesanal</h3>
+                    <p>Pinta de rubia, roja o IPA.</p>
+                    <span class="precio">$2800</span>
+                </article>
+
+            </div>
+        </section>
+
+
+        <section class="panel" id="carrito">
+            <h2>Carrito</h2>
+            <div class="cart-head">
+                <span>Producto</span>
+                <span>Precio</span>
+                <span>Cantidad</span>
+                <span>Subtotal</span>
+                <span></span>
+            </div>
+            <div id="items-carrito"></div>
+            <div class="cart-total">
+                <strong>Total:</strong> <span id="total">$0,00</span>
+            </div>
+        </section>
+
+        <section class="panel" id="resumen">
+            <h2>Confirmación</h2>
+            <p class="muted">Revisá el detalle antes de enviar.</p>
+            <pre id="detalle-pedido" class="detalle"></pre>
+
+            <div class="actions">
+                <button id="btn-confirmar" class="btn">Confirmar pedido</button>
+                <button id="btn-enviar" class="btn primary" disabled>Enviar por WhatsApp</button>
+            </div>
+
+            <label class="config">
+                Número de WhatsApp (Sin + ni espacios):
+                <input id="whats-num" type="text" placeholder="5493511234567" />
+            </label>
+        </section>
+    </main>
+
+    <!-- Modal de opciones -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <h3 id="modal-nombre"></h3>
+            <p id="modal-precio"></p>
+
+            <label>
+                Cantidad:
+                <input type="number" id="modal-cantidad" min="1" value="1" />
+            </label>
+
+            <label>
+                Observaciones:
+                <textarea id="modal-observacion" placeholder="Ej: sin cebolla, extra cheddar"></textarea>
+            </label>
+
+            <div class="modal-actions">
+                <button id="modal-cancelar" class="btn">Cancelar</button>
+                <button id="modal-agregar" class="btn primary">Agregar</button>
+            </div>
+        </div>
+    </div>
+
+
+<script src="./js/script.js" defer></script>
+</body>
+
+
+</html>
